@@ -19,7 +19,17 @@ const Store = (() => {
       points: Number.isFinite(+d.points) ? Math.max(0, +d.points) : 0,
       orders: Array.isArray(d.orders) ? d.orders.filter(o => o && o.id && o.mid) : [],
       history: Array.isArray(d.history) ? d.history : [],
-      vouchers: Array.isArray(d.vouchers) ? d.vouchers : [],
+      vouchers: (Array.isArray(d.vouchers) ? d.vouchers : [])
+        .filter(w => w && typeof w === 'object' && w.vid)
+        .map((w, i) => ({
+          // 老券没有 id / used 字段，这里补齐，保证能点「去使用」
+          id: String(w.id || ('old' + (+w.at || 0) + '-' + i)),
+          vid: String(w.vid),
+          at: Number.isFinite(+w.at) ? +w.at : 0,
+          cost: Number.isFinite(+w.cost) ? +w.cost : 0,
+          used: !!w.used,
+          usedAt: Number.isFinite(+w.usedAt) ? +w.usedAt : 0
+        })),
       // 老数据是字符串数组，统一升级成 { id, qty }
       cart: (Array.isArray(d.cart) ? d.cart : [])
         .map(c => (typeof c === 'string' ? { id: c, qty: 1 } : c))
@@ -175,10 +185,51 @@ const Store = (() => {
   const history = () => db.history;
   const vouchers = () => db.vouchers;
 
-  function redeem(v) {
-    if (db.points < v.cost) return false;
-    db.points -= v.cost;
-    db.vouchers.unshift({ vid: v.id, at: now() });
+  /* 一次兑好几张：lines = [{ v, qty }]。
+     只扣一次分、只写一次账本，生成 N 张各自独立的券（可以分别用掉/删掉）。 */
+  function redeemMany(lines) {
+    const items = (Array.isArray(lines) ? lines : [])
+      .map(l => ({
+        v: l && l.v,
+        n: Math.max(1, Math.min(MAX_QTY * 3, Math.floor(+((l && l.qty) || 1)) || 1))
+      }))
+      .filter(l => l.v && Number.isFinite(+l.v.cost) && +l.v.cost >= 0);
+    const count = items.reduce((s, l) => s + l.n, 0);
+    const total = items.reduce((s, l) => s + (+l.v.cost) * l.n, 0);
+    if (!count) return { ok: false, reason: 'empty', total: 0, short: 0 };
+    if (db.points < total) return { ok: false, reason: 'short', total, short: total - db.points };
+
+    db.points -= total;
+    const t = now();
+    const made = [];
+    items.forEach(({ v, n }) => {
+      for (let i = 0; i < n; i++) {
+        made.push({
+          id: 'w' + t.toString(36) + Math.random().toString(36).slice(2, 6),
+          vid: v.id, at: t, cost: +v.cost, used: false, usedAt: 0
+        });
+      }
+    });
+    db.vouchers.unshift(...made);
+    save();
+    return { ok: true, count, total, made };
+  }
+
+  const redeem = (v) => redeemMany([{ v, qty: 1 }]).ok;
+
+  /* 用掉 / 恢复 / 删掉一张券。标记「用了」只是把它收进已用区，不清数据。 */
+  function setVoucherUsed(id, used) {
+    const w = db.vouchers.find(x => x.id === id);
+    if (!w) return false;
+    w.used = !!used;
+    w.usedAt = used ? now() : 0;
+    save();
+    return true;
+  }
+  function removeVoucher(id) {
+    const before = db.vouchers.length;
+    db.vouchers = db.vouchers.filter(x => x.id !== id);
+    if (db.vouchers.length === before) return false;
     save();
     return true;
   }
@@ -217,7 +268,8 @@ const Store = (() => {
     cart, cartCount, qty, inCart, add, dec, removeItem, toggleCart, clearCart, hasActive, MAX_QTY,
     activeOrders, runningOrder, checkout,
     elapsed, reached, start, pause, isRunning, settle, drop, noteJumpAsk,
-    points, history, vouchers, redeem, stats, save,
+    points, history, vouchers, redeem, redeemMany, setVoucherUsed, removeVoucher,
+    stats, save,
     snapshot, replace, mark
   };
 })();

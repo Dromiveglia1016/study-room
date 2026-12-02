@@ -701,6 +701,77 @@ ul{margin:0;padding:0;list-style:none}
 .wchip b{font-family:var(--f-cn);font-weight:700}
 .wchip i{font-style:normal;font-size:11px;color:var(--ink-3)}
 
+/* ---------- rewards · 多选一起兑 ---------- */
+.rw__tip{text-align:center;font-size:12.5px;color:var(--ink-2);margin:-16px 0 22px}
+.ticket__qty{display:flex;align-items:center;gap:7px;margin-top:2px}
+.ticket__qty b{min-width:20px;text-align:center;font-family:var(--f-title);font-weight:800;font-size:18px;line-height:1}
+.qbtn{width:29px;height:29px;flex:none;border:2px solid var(--ink);border-radius:50%;
+  background:var(--cream);color:var(--ink);font-size:16px;font-weight:800;line-height:1;
+  display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 0 var(--ink);
+  transition:transform .15s,box-shadow .15s,background .15s}
+.qbtn:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink);background:var(--lime)}
+.qbtn:focus-visible{outline:3px solid #2f74f2;outline-offset:2px}
+.qbtn:disabled{opacity:.35;pointer-events:none;box-shadow:none}
+.ticket.is-picked{box-shadow:var(--sh-3)}
+.ticket.is-picked .ticket__r{background:var(--pink-2)}
+
+.rw__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:26px;padding:16px 20px;border:var(--bd);border-radius:var(--r-md);
+  background:var(--cream);box-shadow:var(--sh-2);transition:background .2s}
+.rw__bar.is-on{background:var(--lime)}
+.rw__bar__l{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rw__bar__l b{font-family:var(--f-cn);font-weight:900;font-size:17px}
+.rw__bar__l span{font-size:12px;color:var(--ink-2)}
+.rw__bar__l span b{font-family:var(--f-title);font-size:14px}
+.rw__bar__r{display:flex;align-items:center;gap:9px}
+.rw__clear{border:0;background:none;font-size:12px;font-weight:600;color:var(--ink);text-decoration:underline;
+  text-underline-offset:3px;cursor:pointer;font-family:var(--f-ui)}
+.rw__clear:disabled{opacity:.4;pointer-events:none}
+.rw__go{height:42px;padding:0 20px;border:2px solid var(--ink);border-radius:var(--r-pill);
+  background:var(--ink);color:var(--paper);font-family:var(--f-ui);font-size:13px;font-weight:700;
+  cursor:pointer;box-shadow:0 3px 0 rgba(59,30,18,.35);transition:transform .15s,box-shadow .15s}
+.rw__go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 0 rgba(59,30,18,.35)}
+.rw__go:disabled{opacity:.45;pointer-events:none;box-shadow:none}
+
+/* ---------- rewards · 券包 ---------- */
+.wallet__head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.wallet__head h2{font-family:var(--f-cn);font-weight:900;font-size:19px;margin:0}
+.wallet__head span{font-size:12px;color:var(--ink-3)}
+.wallet__empty{font-size:13px;color:var(--ink-3)}
+.vch__label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 10px}
+.vch__label b{font-family:var(--f-title);font-size:14px;color:var(--ink)}
+.vch{background:var(--cream);border:2px solid var(--ink);border-radius:16px;
+  margin-bottom:10px;overflow:hidden;box-shadow:0 3px 0 rgba(59,30,18,.14)}
+.vch__main{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.vch__info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.vch__info b{font-family:var(--f-cn);font-weight:700;font-size:15px}
+.vch__info i{font-style:normal;font-size:11px;color:var(--ink-3)}
+.vch__acts{display:flex;gap:7px;flex:none}
+.vch__use,.vch__mini,.vch__yes,.vch__no{
+  border:2px solid var(--ink);border-radius:var(--r-pill);cursor:pointer;
+  font-family:var(--f-ui);font-size:12px;font-weight:700;white-space:nowrap;
+  transition:transform .15s,box-shadow .15s,background .15s}
+.vch__use{height:32px;padding:0 15px;background:var(--pink);color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.vch__mini{height:32px;padding:0 12px;background:var(--cream);color:var(--ink-2)}
+.vch__mini.is-danger{color:var(--ink-3);border-color:rgba(59,30,18,.4)}
+.vch__use:hover,.vch__mini:hover,.vch__yes:hover,.vch__no:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+.vch__ask{padding:13px 16px 15px;border-top:2px dashed rgba(59,30,18,.35);background:var(--pink-pale)}
+.vch__ask[hidden]{display:none}
+.vch__ask p{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.vch__ask>div{display:flex;gap:8px;flex-wrap:wrap}
+.vch__yes{height:34px;padding:0 15px;background:var(--ink);color:var(--paper)}
+.vch__no{height:34px;padding:0 15px;background:var(--cream);color:var(--ink)}
+.vch.is-used{background:var(--paper);opacity:.72}
+.vch.is-used .vch__info b{text-decoration:line-through;text-decoration-thickness:2px}
+.vch__none{font-size:12.5px;color:var(--ink-3);padding:6px 0}
+.vch__used{margin-top:18px}
+.vch__used summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--ink-2);list-style:none}
+.vch__used summary::-webkit-details-marker{display:none}
+.vch__used summary::before{content:'▸';display:inline-block;margin-right:7px;transition:transform .2s}
+.vch__used[open] summary::before{transform:rotate(90deg)}
+.vch__usedList{margin-top:12px}
+
 /* ==========================================================================
    floating timer
    ========================================================================== */
@@ -800,6 +871,13 @@ ul{margin:0;padding:0;list-style:none}
   .ticket{grid-template-columns:1fr}
   .ticket__r{width:100%;border-left:0;border-top:2px dashed rgba(59,30,18,.45);flex-direction:row;justify-content:space-between;padding:12px 18px}
   .ticket::before,.ticket::after{display:none}
+  .rw__tip{margin:-12px 0 18px;font-size:12px}
+  .rw__bar{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}
+  .rw__bar__r{justify-content:space-between}
+  .rw__go{flex:1}
+  .vch__main{flex-direction:column;align-items:flex-start;gap:10px}
+  .vch__acts{width:100%}
+  .vch__use{flex:1}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
