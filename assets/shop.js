@@ -88,17 +88,28 @@ function mountPills() {
   });
 }
 
+/* 商店里的打卡表入口：显示两张表各自已完成多少集 */
+function renderCheckup() {
+  const el = document.getElementById('ckProg');
+  if (!el) return;
+  const cl = Store.checklist();
+  const n = (pre) => Object.keys(cl).filter(k => k[0] === pre && /^\d+$/.test(k.slice(1))).length;
+  el.textContent = `高数 ${n('m')}/136 · 政治 ${n('p')}/29`;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   mountNav('shop');
   mountPills();
   renderGrid();
   bindGrid();
+  renderCheckup();
 
   // 云端/别的标签页把数据换掉时，卡片和清单跟着刷新
   addEventListener('store:change', e => {
     if (e.detail && e.detail.source === 'local') return;
     renderGrid();
     refreshNav();
+    renderCheckup();
     if (Drawer.isOpen()) Drawer.render();
   });
 

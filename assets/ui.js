@@ -5,6 +5,7 @@
 const NAV_ITEMS = [
   { id: 'home', href: 'index.html', label: 'home' },
   { id: 'shop', href: 'shop.html', label: 'shop' },
+  { id: 'checklist', href: 'checklist.html', label: '打卡' },
   { id: 'english', href: 'subjects/english/index.html', label: 'english' },
   { id: 'desk', href: 'desk.html', label: 'my desk' },
   { id: 'rewards', href: 'rewards.html', label: 'rewards' }

@@ -371,6 +371,31 @@ ul{margin:0;padding:0;list-style:none}
 .boxup__acts{display:flex;gap:10px;flex-wrap:wrap}
 
 /* ==========================================================================
+   学习打卡表入口
+   ========================================================================== */
+.checkup{
+  margin:22px auto 0;padding:30px 34px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:var(--lime);border:var(--bd);border-radius:var(--r-lg);
+  box-shadow:var(--sh-2);
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+}
+.checkup:hover{transform:translateY(-3px);box-shadow:var(--sh-3)}
+.checkup__k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.checkup h2{margin-top:8px;font-family:var(--f-cn);font-weight:900;font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+.checkup__l p:not(.checkup__k){margin-top:9px;font-size:14px;line-height:1.75;color:var(--ink-2);max-width:520px}
+.checkup__prog{
+  display:inline-block;margin-top:13px;padding:5px 13px;
+  font-family:var(--f-title);font-weight:800;font-size:13px;
+  background:var(--cream);border:2px solid var(--ink);border-radius:var(--r-pill);
+}
+.checkup__go{flex:none}
+@media (max-width:620px){
+  .checkup{padding:22px 20px}
+  .checkup__go{width:100%;justify-content:center}
+}
+
+/* ==========================================================================
    cart drawer
    ========================================================================== */
 .scrim{

@@ -7,7 +7,28 @@ const KEY = 'studyroom.v2';
 
 const Store = (() => {
   const MAX_QTY = 9;
-  const blank = () => ({ v: 2, points: 0, orders: [], history: [], vouchers: [], cart: [], updatedAt: 0 });
+
+  /* 学习打卡表：课程 id → 完成时间戳。
+     值 0 = 从原表导入的「已完成」，没有具体时间；正常打卡写 Date.now()。
+     跟着 snapshot/replace 一起走，所以打包带走和云同步会自动带上打卡进度。 */
+  const SEED_CHECK = (() => {
+    const s = {};
+    for (let i = 1; i <= 9; i++) s['m' + i] = 0;   // 高数前 9 集，原表已打勾
+    for (let i = 1; i <= 7; i++) s['p' + i] = 0;   // 政治前 7 集，原表已打勾
+    return s;
+  })();
+  function cleanCheck(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ...SEED_CHECK };
+    const out = {};
+    Object.keys(raw).forEach(k => {
+      if (raw[k] === null || raw[k] === undefined || raw[k] === '') return;
+      const v = +raw[k];
+      if (Number.isFinite(v) && v >= 0) out[k] = v;
+    });
+    return out;
+  }
+
+  const blank = () => ({ v: 2, points: 0, orders: [], history: [], vouchers: [], cart: [], checklist: { ...SEED_CHECK }, updatedAt: 0 });
   const now = () => Date.now();
   const emit = (name, detail) => { try { dispatchEvent(new CustomEvent(name, { detail })); } catch (e) {} };
 
@@ -35,6 +56,7 @@ const Store = (() => {
         .map(c => (typeof c === 'string' ? { id: c, qty: 1 } : c))
         .filter(c => c && c.id && MODULES.some(m => m.id === c.id))
         .map(c => ({ id: c.id, qty: Math.min(MAX_QTY, Math.max(1, parseInt(c.qty, 10) || 1)) })),
+      checklist: cleanCheck(d.checklist),
       updatedAt: Number.isFinite(+d.updatedAt) ? +d.updatedAt : 0
     };
   }
@@ -180,6 +202,22 @@ const Store = (() => {
     return o.jumpAsks;
   }
 
+  /* ---------- 学习打卡表 ---------- */
+  const checklist = () => db.checklist;
+  const isChecked = (id) => Object.prototype.hasOwnProperty.call(db.checklist, id);
+  function checkSet(id, done) {
+    if (!id) return false;
+    if (done) db.checklist[id] = now();
+    else delete db.checklist[id];
+    save();
+    return true;
+  }
+  function checkToggle(id) {
+    const done = !isChecked(id);
+    checkSet(id, done);
+    return done;
+  }
+
   /* ---------- 积分 / 券 ---------- */
   const points = () => db.points;
   const history = () => db.history;
@@ -269,6 +307,7 @@ const Store = (() => {
     activeOrders, runningOrder, checkout,
     elapsed, reached, start, pause, isRunning, settle, drop, noteJumpAsk,
     points, history, vouchers, redeem, redeemMany, setVoucherUsed, removeVoucher,
+    checklist, isChecked, checkSet, checkToggle,
     stats, save,
     snapshot, replace, mark
   };

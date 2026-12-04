@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>study room · 学习打卡表</title>
+<meta name="description" content="高等数学全程班 136 集、政治基础班 29 集，看完一集打一下，自动记下完成时间。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F9B9CF">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/shop.css">
+<link rel="stylesheet" href="assets/checklist.css">
+</head>
+<body data-page="checklist">
+
+<main class="ck wrap">
+  <div class="ck__head">
+    <p class="ck__kick">study log · 看到哪，打到哪</p>
+    <h1>THE CHECKLIST</h1>
+    <p class="ck__cn">学 习 打 卡 表</p>
+    <p class="ck__sub">
+      两张表都搬过来了。看完一集点一下「打卡」，会记下完成的日期和时间；点错了可以撤销。<br>
+      表里原本打勾的那些只标「已完成」，因为原表没有写具体时间。
+    </p>
+  </div>
+
+  <div class="ck__tabs" id="tabs"></div>
+
+  <section class="ck__stats">
+    <div class="ck__nums">
+      <div><b id="stTotal">0</b><span>总集数</span></div>
+      <div><b id="stDone">0</b><span>已完成</span></div>
+      <div><b id="stLeft">0</b><span>未完成</span></div>
+      <div><b id="stPct">0%</b><span>完成进度</span></div>
+    </div>
+    <div class="ck__prog"><i id="stBar"></i></div>
+  </section>
+
+  <div class="ck__tools">
+    <input class="ck__q" id="q" type="search" placeholder="搜标题、章节或时长…" autocomplete="off" spellcheck="false">
+    <label class="ck__sw"><input type="checkbox" id="onlyUndone"><span>只看未完成</span></label>
+  </div>
+
+  <div class="ck__jump" id="jump"></div>
+
+  <div id="list"></div>
+
+  <p class="ck__note">打卡记录存在这台设备上，会跟着左下角云朵的「打包带走」一起换到别的设备。</p>
+</main>
+
+<footer class="foot wrap">
+  <span class="foot__l">一集一集来，别急。</span>
+  <span>study room © 2026</span>
+</footer>
+
+<script src="assets/data.js" defer></script>
+<script src="assets/store.js" defer></script>
+<script src="assets/links.js" defer></script>
+<script src="assets/jump.js" defer></script>
+<script src="assets/ui.js" defer></script>
+<script src="assets/checklist-data.js" defer></script>
+<script src="assets/checklist.js" defer></script>
+<script src="assets/timer.js" defer></script>
+<script src="assets/sync.js" defer></script>
+</body>
+</html>
